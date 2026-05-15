@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ChimLink | Join Research Hub</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Geist&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style> .glass-panel { background: rgba(250, 249, 246, 0.8); backdrop-filter: blur(24px); } </style>
+</head>
+<body class="bg-background">
+<main class="flex h-screen w-full overflow-hidden">
+    <section class="hidden lg:flex lg:w-1/2 relative overflow-hidden particle-bg"> <!-- نفس القسم الأيسر السابق -->
+        <div class="relative z-10 w-full h-full flex flex-col justify-between p-lg">
+            <div class="flex items-center space-x-sm"><div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined">science</span></div><span class="text-primary font-bold text-xl">ChimLink</span></div>
+            <div class="glass-panel p-6 rounded-xl"><span class="bg-primary-fixed px-3 py-1 rounded-full text-sm">NEW RESEARCHER</span><h1 class="text-3xl font-bold mt-4">Start your journey</h1><p class="mt-2">Join a global network of scientists.</p></div>
+        </div>
+    </section>
+    <section class="w-full lg:w-1/2 flex flex-col justify-center items-center bg-surface-bright px-4 py-12">
+        <div class="w-full max-w-md">
+            <h2 class="text-2xl font-bold">Create Account</h2>
+            <p class="text-on-surface-variant mb-6">Secure access to ChimLink ecosystem</p>
+            <form method="post" action="{% url 'account_signup' %}" id="signupForm">
+                {% csrf_token %}
+                <div class="space-y-4">
+                    <div><label class="block text-primary text-sm uppercase">Email Address</label><input type="email" name="email" id="signup-email" class="w-full p-2 border rounded" required></div>
+                    <div><label class="block text-primary text-sm uppercase">Password</label><input type="password" name="password1" id="signup-password1" class="w-full p-2 border rounded" required></div>
+                    <div><label class="block text-primary text-sm uppercase">Confirm Password</label><input type="password" name="password2" id="signup-password2" class="w-full p-2 border rounded" required></div>
+                    <div id="password-strength" class="text-sm text-muted"></div>
+                    <button type="submit" class="w-full bg-primary text-white p-2 rounded hover:bg-primary-container transition">Register</button>
+                </div>
+            </form>
+            <p class="mt-4 text-center">Already have account? <a href="{% url 'account_login' %}" class="text-primary">Login</a></p>
+        </div>
+    </section>
+</main>
+<script>
+    // تحقق قوي من كلمة المرور (تقييم مباشر)
+    const pwd = document.getElementById('signup-password1');
+    const strengthDiv = document.getElementById('password-strength');
+    pwd.addEventListener('input', function() {
+        let val = this.value;
+        let score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[a-z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+        const strength = ['Weak', 'Fair', 'Good', 'Strong', 'Very Strong'][score-1] || 'Too short';
+        strengthDiv.innerText = `Strength: ${strength}`;
+        if (score < 3) strengthDiv.style.color = 'red';
+        else strengthDiv.style.color = 'green';
+    });
+    // التحقق من تطابق كلمتي المرور
+    const pwd2 = document.getElementById('signup-password2');
+    function validateMatch() { if(pwd.value !== pwd2.value) pwd2.setCustomValidity("Passwords don't match"); else pwd2.setCustomValidity(''); }
+    pwd.addEventListener('input', validateMatch);
+    pwd2.addEventListener('input', validateMatch);
+</script>
+</body>
+</html>

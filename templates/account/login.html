@@ -1,0 +1,236 @@
+{% load socialaccount %}
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChimLink - Secure Authentication</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#5c5850",
+                      "primary-fixed-dim": "#d6c3b0",
+                      "secondary-fixed": "#e5e2dd",
+                      "on-secondary-fixed": "#1c1c19",
+                      "inverse-primary": "#d6c3b0",
+                      "secondary-container": "#e5e2dd",
+                      "outline-variant": "#d0c5bb",
+                      "surface-dim": "#dbdad7",
+                      "on-error": "#ffffff",
+                      "tertiary-container": "#747068",
+                      "on-surface": "#1a1c1a",
+                      "error-container": "#ffdad6",
+                      "background": "#faf9f6",
+                      "on-tertiary-fixed": "#1e1b15",
+                      "surface-bright": "#faf9f6",
+                      "surface": "#faf9f6",
+                      "on-background": "#1a1c1a",
+                      "on-tertiary-fixed-variant": "#4a463f",
+                      "outline": "#7e766d",
+                      "error": "#ba1a1a",
+                      "primary-container": "#7d6e5d",
+                      "surface-container-high": "#e9e8e5",
+                      "on-secondary-container": "#656461",
+                      "on-primary-fixed": "#241a0d",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#c9c6c2",
+                      "primary": "#645646",
+                      "secondary": "#5f5e5b",
+                      "surface-container-low": "#f4f3f1",
+                      "on-tertiary-container": "#fcf5ea",
+                      "on-primary-container": "#fff4ea",
+                      "tertiary-fixed-dim": "#ccc6bc",
+                      "on-surface-variant": "#4d463e",
+                      "surface-variant": "#e3e2e0",
+                      "surface-tint": "#6a5c4c",
+                      "on-primary-fixed-variant": "#514535",
+                      "surface-container-highest": "#e3e2e0",
+                      "inverse-surface": "#2f312f",
+                      "inverse-on-surface": "#f2f1ee",
+                      "primary-fixed": "#f3dfcb",
+                      "tertiary-fixed": "#e8e2d8",
+                      "on-secondary-fixed-variant": "#474743",
+                      "surface-container": "#efeeeb",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "gutter": "24px",
+                      "margin": "32px",
+                      "md": "24px",
+                      "lg": "48px",
+                      "xs": "4px",
+                      "xl": "80px",
+                      "max_width": "1440px",
+                      "sm": "12px"
+              },
+              "fontFamily": {
+                      "display-xl": ["Manrope"],
+                      "headline-lg": ["Manrope"],
+                      "headline-lg-mobile": ["Manrope"],
+                      "mono-sm": ["Geist"],
+                      "body-md": ["Geist"],
+                      "label-md": ["Geist"],
+                      "body-lg": ["Geist"],
+                      "body-sm": ["Geist"],
+                      "headline-md": ["Manrope"]
+              },
+              "fontSize": {
+                      "display-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "mono-sm": ["13px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(250, 249, 246, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        .soft-shadow {
+            box-shadow: 0 4px 20px rgba(125, 110, 93, 0.05);
+        }
+        .particle-bg {
+            background: radial-gradient(circle at 20% 30%, #f3dfcb 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, #e8e2d8 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, #faf9f6 0%, transparent 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed overflow-hidden">
+<main class="flex h-screen w-full overflow-hidden">
+    <!-- القسم الأيسر (نفس الكود الأصلي تماماً) -->
+    <section class="hidden lg:flex lg:w-1/2 relative overflow-hidden particle-bg">
+        <div class="absolute inset-0 z-0">
+            <img class="w-full h-full object-cover mix-blend-multiply opacity-40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCJTgyLBLHTq_g7-dsoN4VjCCY3Zm5j2CoNHwwcavp64dnvNGhuC9iYGmqzHxBfoLni9uh3Bp_wldVFnloAn9W-YzRe0vrz9XEXZ-FXx-ki0msGLkL6DnK6PKPtM2qDz7FI3EyrAAJrv_NjGwJNiyJp7FECYJvhZKO_FWnI7WHnaxMSOuX6Ce-W0fd9CJkXXnQmNuwGkXE9Jjdf8RIpiL-3LaQPxz4kAxfPvIuwCq0jUZF-ovlETdm2KSAitX1C91oNvv23B9b8sHF" alt="Scientific background">
+        </div>
+        <div class="relative z-10 w-full h-full flex flex-col justify-between p-lg">
+            <div class="flex items-center space-x-sm">
+                <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+                    <span class="material-symbols-outlined">science</span>
+                </div>
+                <span class="font-display-xl text-headline-md tracking-tight text-primary">ChimLink</span>
+            </div>
+            <div class="max-w-md">
+                <div class="glass-panel p-margin rounded-xl soft-shadow border border-white/20">
+                    <span class="font-label-md text-label-md text-primary bg-primary-fixed px-3 py-1 rounded-full inline-block mb-md">RESEARCH PORTAL</span>
+                    <h1 class="font-display-xl text-display-xl text-primary mb-sm">Unlocking the Future of Synthesis.</h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        Access your advanced research hub and manage complex laboratory experiments with tactile precision and high-fidelity data visualization.
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-gutter">
+                <div class="flex flex-col">
+                    <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Active Trials</span>
+                    <span class="font-headline-md text-headline-md text-primary">1,284</span>
+                </div>
+                <div class="w-px h-8 bg-outline-variant/30"></div>
+                <div class="flex flex-col">
+                    <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Global Labs</span>
+                    <span class="font-headline-md text-headline-md text-primary">42</span>
+                </div>
+            </div>
+        </div>
+        <div class="absolute top-1/4 -right-12 w-64 h-64 rounded-full bg-primary-fixed/20 blur-3xl"></div>
+        <div class="absolute bottom-1/4 -left-12 w-48 h-48 rounded-full bg-secondary-fixed/30 blur-2xl"></div>
+    </section>
+
+    <!-- القسم الأيمن: نموذج تسجيل الدخول (نفس التصميم مع تكامل allauth) -->
+    <section class="w-full lg:w-1/2 h-full flex flex-col justify-center items-center bg-surface-bright px-gutter sm:px-xl">
+        <div class="w-full max-w-md">
+            <div class="lg:hidden flex items-center space-x-sm mb-lg">
+                <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+                    <span class="material-symbols-outlined text-[20px]">science</span>
+                </div>
+                <span class="font-headline-md text-headline-md font-black text-primary">ChimLink</span>
+            </div>
+            <div class="mb-lg">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Secure Authentication</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">Welcome back. Please enter your credentials to access the laboratory.</p>
+            </div>
+
+            <!-- Google OAuth (نفس الزر الأصلي) -->
+            <a href="{% provider_login_url 'google' method='oauth2' %}" class="w-full h-12 flex items-center justify-center space-x-sm border border-outline-variant rounded-lg bg-surface hover:bg-surface-container-low transition-all duration-300 group mb-md">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkewMaZqxGW9bbOlsseOVysev6CSoiw1AEceWwmHgC_FRFsKy8r1I5TuV-oIp0PRA2Q6IKzBPoA51vq67-cB_V3e1pjL0kpL0HZz_99uMJWbtv3h_Cy0X5Q_qtWQtTTnyNmuVvXhAvjUE8uvv9fuJ08IREFtYkz790Ro29YEfY9v4GKdg35ypmcreaSsLnTFlPpUTY_I3B4PZaHH2mvigy0Z8QD1Q4mlU84c23oz85XwOkWU5y21ctiPcKHMauhooHm7AK1eyUpQut" class="w-5 h-5" alt="Google">
+                <span class="font-label-md text-label-md text-on-surface-variant group-hover:text-on-surface">Continue with Google</span>
+            </a>
+
+            <div class="relative flex py-gutter items-center">
+                <div class="flex-grow border-t border-outline-variant/30"></div>
+                <span class="flex-shrink mx-4 font-label-md text-label-md text-outline">OR EMAIL</span>
+                <div class="flex-grow border-t border-outline-variant/30"></div>
+            </div>
+
+            <!-- نموذج تسجيل الدخول (allauth) مع نفس الفئات -->
+            <form class="space-y-md" method="post" action="{% url 'account_login' %}">
+                {% csrf_token %}
+                <div>
+                    <label class="block font-label-md text-label-md text-primary uppercase tracking-wider mb-xs" for="id_login">Professional Email</label>
+                    <input type="email" name="login" id="id_login" class="w-full px-md py-sm bg-surface-container-low border border-outline-variant/50 rounded-lg focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-outline/60 font-body-sm text-body-sm" placeholder="researcher@chimlink.com" required>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-xs">
+                        <label class="block font-label-md text-label-md text-primary uppercase tracking-wider" for="id_password">Access Key</label>
+                        <a class="font-label-md text-label-md text-primary hover:underline" href="{% url 'account_reset_password' %}">Forgot?</a>
+                    </div>
+                    <div class="relative">
+                        <input type="password" name="password" id="id_password" class="w-full px-md py-sm bg-surface-container-low border border-outline-variant/50 rounded-lg focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-outline/60 font-body-sm text-body-sm" placeholder="••••••••" required>
+                        <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50 hover:text-primary transition-colors" onclick="togglePassword()">
+                            <span class="material-symbols-outlined text-[20px]">visibility</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-sm py-xs">
+                    <input type="checkbox" name="remember" id="id_remember" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary bg-surface-container">
+                    <label class="font-body-sm text-body-sm text-on-surface-variant" for="id_remember">Maintain secure session for 30 days</label>
+                </div>
+                <button class="w-full py-sm bg-primary text-on-primary rounded-lg font-label-md text-label-md uppercase tracking-widest hover:bg-primary-container transition-all duration-300 soft-shadow active:scale-[0.98]" type="submit">Authorize Access</button>
+            </form>
+
+            <footer class="mt-xl pt-lg border-t border-outline-variant/20 flex flex-col sm:flex-row justify-between items-center space-y-sm sm:space-y-0">
+                <p class="font-body-sm text-body-sm text-on-surface-variant">New researcher? <a class="text-primary font-semibold hover:underline" href="{% url 'account_signup' %}">Apply for credentials</a></p>
+                <div class="flex items-center space-x-md">
+                    <a class="font-label-md text-label-md text-outline hover:text-on-surface-variant transition-colors" href="#">Privacy</a>
+                    <a class="font-label-md text-label-md text-outline hover:text-on-surface-variant transition-colors" href="#">Security Standards</a>
+                </div>
+            </footer>
+        </div>
+    </section>
+</main>
+<script>
+    function togglePassword() {
+        let p = document.getElementById('id_password');
+        p.type = p.type === 'password' ? 'text' : 'password';
+    }
+</script>
+</body>
+</html>

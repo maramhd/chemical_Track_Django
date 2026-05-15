@@ -1,0 +1,255 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChimLink | اختر دورك البحثي</title>
+    <!-- Bootstrap 5 + Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== الأنماط الرئيسية ========== */
+        :root {
+            --bg-dark: #0A0C12;
+            --card-bg: #13161F;
+            --border: #232837;
+            --primary: #00D4FF;
+            --primary-dark: #2B5F8A;
+            --text-light: #E8EDF2;
+            --text-muted: #7E8AA8;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* حاوية البطاقات */
+        .role-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+        }
+
+        /* البطاقة الواحدة */
+        .role-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(2px);
+        }
+
+        .role-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 30px -12px rgba(0,212,255,0.15);
+        }
+
+        /* أيقونة البطاقة */
+        .role-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .role-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .role-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+
+        /* قائمة الميزات */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .feature-list li {
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .feature-list i {
+            color: var(--primary);
+            width: 22px;
+            font-size: 1rem;
+        }
+
+        /* زر الاختيار */
+        .btn-select {
+            background: transparent;
+            border: 1px solid var(--primary-dark);
+            color: var(--text-light);
+            border-radius: 40px;
+            padding: 0.6rem 1rem;
+            font-weight: 500;
+            transition: 0.2s;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .btn-select:hover {
+            background: var(--primary-dark);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+
+        /* الشارة (الأكثر شهرة) */
+        .badge-popular {
+            background: var(--primary);
+            color: #0A0C12;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.7rem;
+            border-radius: 50px;
+            margin-left: 0.6rem;
+            vertical-align: middle;
+        }
+
+        /* التذييل */
+        .footer-links {
+            text-align: center;
+            margin-top: 3.5rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 12px;
+            transition: 0.2s;
+        }
+        .footer-links a:hover { color: var(--primary); }
+
+        /* رأس الصفحة */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        .page-header h1 span { color: var(--primary); }
+        .page-header .status {
+            color: var(--primary);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .role-card { padding: 1.2rem; }
+            .role-title { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="role-container">
+    <div class="container">
+        <!-- رأس الصفحة مطابق للصورة -->
+        <div class="page-header">
+            <h1>Chim<span>Link</span></h1>
+            <div class="status">System Active · Select Your Research Role</div>
+            <p class="text-muted mt-2">
+                Personalize your interface for the ChimLink ecosystem. Choose the profile that best matches your daily research activities and access requirements.
+            </p>
+        </div>
+
+        <!-- صف البطاقات الثلاث -->
+        <div class="row g-4">
+            <!-- بطاقة Explorer -->
+            <div class="col-md-4">
+                <div class="role-card">
+                    <i class="fas fa-globe-americas role-icon"></i>
+                    <h3 class="role-title">Explorer User</h3>
+                    <p class="role-desc">
+                        Ideal for independent observers and guest researchers looking to discover open-source laboratory data and public experimental results.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-search"></i> Browse Open Research</li>
+                        <li><i class="fas fa-database"></i> Access Public Datasets</li>
+                        <li><i class="fas fa-chart-line"></i> Follow Live Experiments</li>
+                    </ul>
+                    <a href="#" class="btn-select">Select Explorer</a>
+                </div>
+            </div>
+
+            <!-- بطاقة Academic (الأكثر طلباً) -->
+            <div class="col-md-4">
+                <div class="role-card">
+                    <i class="fas fa-graduation-cap role-icon"></i>
+                    <h3 class="role-title">
+                        Research / University
+                        <span class="badge-popular">Most Popular</span>
+                    </h3>
+                    <p class="role-desc">
+                        Collaborate on projects, upload data, and request specialized materials.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-users"></i> Collaborate on Projects</li>
+                        <li><i class="fas fa-upload"></i> Upload Raw Data Files</li>
+                        <li><i class="fas fa-flask"></i> Request Specialized Materials</li>
+                    </ul>
+                    <a href="#" class="btn-select">Select Academic</a>
+                </div>
+            </div>
+
+            <!-- بطاقة Laboratory Manager -->
+            <div class="col-md-4">
+                <div class="role-card">
+                    <i class="fas fa-clipboard-list role-icon"></i>
+                    <h3 class="role-title">Laboratory Manager</h3>
+                    <p class="role-desc">
+                        Full oversight of inventory, supplies, and safety protocols.
+                    </p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-boxes"></i> Manage Real-time Inventory</li>
+                        <li><i class="fas fa-check-circle"></i> Approve Supply Requests</li>
+                        <li><i class="fas fa-shield-alt"></i> Safety & Alerts Oversight</li>
+                    </ul>
+                    <a href="#" class="btn-select">Select Manager</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- تذييل الصفحة (مع رابط المقارنة والدعم) -->
+        <div class="footer-links">
+            <a href="#">Contact Support</a>
+            <span class="text-muted">|</span>
+            <a href="#">System Settings</a>
+            <div class="mt-2">
+                <small>Unsure which role to pick? <a href="#">View detailed comparison guide</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

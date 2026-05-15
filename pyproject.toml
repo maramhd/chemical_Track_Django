@@ -1,0 +1,30 @@
+[project]
+name = "chimlink-project"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "maram",email = "maramalhaddad123456@gmail.com"}
+]
+requires-python = ">=3.13"
+dependencies = [
+    "django (>=6.0.5,<7.0.0)",
+    "psycopg2-binary (>=2.9.12,<3.0.0)",
+    "redis (>=7.4.0,<8.0.0)",
+    "django-redis (>=6.0.0,<7.0.0)",
+    "gunicorn (>=26.0.0,<27.0.0)",
+    "python-decouple (>=3.8,<4.0)",
+    "celery (>=5.6.3,<6.0.0)",
+    "django-allauth (>=65.16.1,<66.0.0)",
+    "django-crispy-forms (>=2.6,<3.0)",
+    "crispy-tailwind (>=1.0.3,<2.0.0)",
+    "requests (>=2.34.2,<3.0.0)",
+    "pyjwt (>=2.12.1,<3.0.0)",
+    "cryptography (>=48.0.0,<49.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "pyproject"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
